@@ -5401,7 +5401,8 @@ function drawTouch(){ if(!touchMode||screen!=='game'||overlay||panel)return;
   btn(724,428,27,'E',()=>{ const ev=new KeyboardEvent('keydown',{key:'e'});
     dispatchEvent(ev); });
   btn(652,520,25,'Tab',()=>switchLeader());
-  btn(652,428,25,'❚❚',()=>overlay='pause'); }
+  btn(652,428,25,'❚❚',()=>overlay='pause');
+  btn(580,520,25,'Q',()=>{ dispatchEvent(new KeyboardEvent('keydown',{key:'q'})); }); }
 // boot autostart (new game via reload for a clean state)
 try{ const a=sessionStorage.getItem('tdhl_autostart');
   if(a){ sessionStorage.removeItem('tdhl_autostart'); screen='game';
@@ -6063,4 +6064,10 @@ window.__uiDemo={
 };
 window.__mapDemo=window.__uiDemo;
 </script>
+
+<div id="tdhl-rotate" style="display:none;position:fixed;inset:0;z-index:99;background:rgba(6,18,12,.94);color:#ffd27a;font-family:system-ui,sans-serif;text-align:center;padding-top:38vh;font-size:20px;line-height:1.6">📱↔️<br>Xoay ngang máy để chơi<br><span style="font-size:14px;color:#cfe8d2">Thần Điêu Hiệp Lữ chơi tốt nhất ở màn hình ngang</span></div>
+<script>(function(){var d=document.getElementById('tdhl-rotate');
+function chk(){var touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
+d.style.display=(touch&&innerHeight>innerWidth)?'block':'none';}
+addEventListener('resize',chk);addEventListener('orientationchange',chk);chk();})();</script>
 </body></html>
